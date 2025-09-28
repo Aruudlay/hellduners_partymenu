@@ -1,0 +1,230 @@
+[gd_scene load_steps=4 format=3 uid="uid://r7ll1s6kio8r"]
+
+[ext_resource type="Script" uid="uid://ddfo6pgey5qow" path="res://player_menu.gd" id="1_2x2nn"]
+[ext_resource type="Theme" uid="uid://cjok4k3n5ch0f" path="res://ui_theme.theme" id="3_yi12u"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_gcrsn"]
+
+[node name="PlayerMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2x2nn")
+
+[node name="MenuContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -406.0
+offset_top = -215.5
+offset_right = 406.0
+offset_bottom = 215.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabsandBodyContainer" type="VBoxContainer" parent="MenuContainer"]
+layout_mode = 2
+
+[node name="TopTabsContainer" type="HBoxContainer" parent="MenuContainer/TabsandBodyContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Map" type="Button" parent="MenuContainer/TabsandBodyContainer/TopTabsContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Map"
+
+[node name="Inventory" type="Button" parent="MenuContainer/TabsandBodyContainer/TopTabsContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Inventory"
+
+[node name="Skills" type="Button" parent="MenuContainer/TabsandBodyContainer/TopTabsContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Skills"
+
+[node name="Mission" type="Button" parent="MenuContainer/TabsandBodyContainer/TopTabsContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Mission"
+
+[node name="MenuBodyContainer" type="MarginContainer" parent="MenuContainer/TabsandBodyContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="MapTexture" type="TextureRect" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer"]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_gcrsn")
+
+[node name="InventoryScreen" type="MarginContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="InventoryMenu" type="VBoxContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/InventoryScreen"]
+layout_mode = 2
+
+[node name="InventoryTitleContainer" type="MarginContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/InventoryScreen/InventoryMenu"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 10
+
+[node name="SharedPartyInventoryLabel" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/InventoryScreen/InventoryMenu/InventoryTitleContainer"]
+layout_mode = 2
+text = "Shared Party Inventory"
+
+[node name="InventoryItem" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/InventoryScreen/InventoryMenu"]
+layout_mode = 2
+text = "InventoryItem"
+
+[node name="InventoryItem2" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/InventoryScreen/InventoryMenu"]
+layout_mode = 2
+text = "InventoryItem"
+
+[node name="InventoryItem3" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/InventoryScreen/InventoryMenu"]
+layout_mode = 2
+text = "InventoryItem"
+
+[node name="InventoryItem4" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/InventoryScreen/InventoryMenu"]
+layout_mode = 2
+text = "InventoryItem"
+
+[node name="InventoryItem5" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/InventoryScreen/InventoryMenu"]
+layout_mode = 2
+text = "InventoryItem"
+
+[node name="SkillsScreen" type="MarginContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="SkillsMenu" type="VBoxContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen"]
+layout_mode = 2
+
+[node name="SkillsScreenTitle" type="MarginContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 10
+
+[node name="SharedPartyInventoryLabel" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/SkillsScreenTitle"]
+layout_mode = 2
+text = "Party Skills"
+
+[node name="CharacterTabs" type="HBoxContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu"]
+layout_mode = 2
+alignment = 1
+
+[node name="Drew" type="Button" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/CharacterTabs"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Drew"
+
+[node name="Una" type="Button" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/CharacterTabs"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Una"
+
+[node name="Linnaeus" type="Button" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/CharacterTabs"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Linnaeus"
+
+[node name="Duncan" type="Button" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/CharacterTabs"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Duncan"
+
+[node name="Celeste" type="Button" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/CharacterTabs"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Celeste
+"
+
+[node name="Sabine" type="Button" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/CharacterTabs"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme = ExtResource("3_yi12u")
+text = "Sabine"
+
+[node name="DrewLearnedSkills" type="VBoxContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DrewSkillsTitleContainer" type="MarginContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/DrewLearnedSkills"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 15
+
+[node name="DrewSkills" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/DrewLearnedSkills/DrewSkillsTitleContainer"]
+layout_mode = 2
+text = "Drew Skills"
+
+[node name="DrewSkill1" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/DrewLearnedSkills"]
+layout_mode = 2
+text = "Drew Skill 1"
+
+[node name="DrewSkill2" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/DrewLearnedSkills"]
+layout_mode = 2
+text = "Drew Skill 2"
+
+[node name="DrewSkill3" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/DrewLearnedSkills"]
+layout_mode = 2
+text = "Drew Skill 3"
+
+[node name="UnaLearnedSkills" type="VBoxContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="UnaSkillsTitleContainer" type="MarginContainer" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/UnaLearnedSkills"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 15
+
+[node name="UnaSkills" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/UnaLearnedSkills/UnaSkillsTitleContainer"]
+layout_mode = 2
+text = "Una Skills"
+
+[node name="DrewSkill1" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/UnaLearnedSkills"]
+layout_mode = 2
+text = "Uns Skill 1"
+
+[node name="DrewSkill2" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/UnaLearnedSkills"]
+layout_mode = 2
+text = "Una Skill 2"
+
+[node name="DrewSkill3" type="Label" parent="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/UnaLearnedSkills"]
+layout_mode = 2
+text = "Una Skill 3"
+
+[connection signal="pressed" from="MenuContainer/TabsandBodyContainer/TopTabsContainer/Map" to="." method="_on_map_pressed"]
+[connection signal="pressed" from="MenuContainer/TabsandBodyContainer/TopTabsContainer/Inventory" to="." method="_on_inventory_pressed"]
+[connection signal="pressed" from="MenuContainer/TabsandBodyContainer/TopTabsContainer/Skills" to="." method="_on_skills_pressed"]
+[connection signal="pressed" from="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/CharacterTabs/Drew" to="." method="_on_drew_pressed"]
+[connection signal="pressed" from="MenuContainer/TabsandBodyContainer/MenuBodyContainer/SkillsScreen/SkillsMenu/CharacterTabs/Una" to="." method="_on_una_pressed"]

@@ -1,0 +1,110 @@
+[gd_scene load_steps=4 format=3 uid="uid://cteb6bioin1lf"]
+
+[ext_resource type="Script" uid="uid://csjuqnne25v0g" path="res://combat_screen.gd" id="1_aresl"]
+[ext_resource type="Theme" uid="uid://cjok4k3n5ch0f" path="res://ui_theme.theme" id="2_egmab"]
+[ext_resource type="Texture2D" uid="uid://dhpblovivh3nx" path="res://icon.svg" id="3_732va"]
+
+[node name="CombatScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_aresl")
+
+[node name="BattleUI" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -217.0
+offset_right = 202.0
+offset_bottom = -46.0
+grow_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="BattleUI"]
+layout_mode = 2
+
+[node name="Attack" type="Button" parent="BattleUI/HBoxContainer"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme = ExtResource("2_egmab")
+text = "Attack"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="BattleUI"]
+layout_mode = 2
+
+[node name="Skill" type="Button" parent="BattleUI/HBoxContainer2"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme = ExtResource("2_egmab")
+text = "Skill"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BattleUI/HBoxContainer2"]
+visible = false
+
+[node name="Sprite2D" type="TextureRect" parent="BattleUI/HBoxContainer2"]
+visible = false
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("3_732va")
+expand_mode = 1
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="BattleUI"]
+layout_mode = 2
+
+[node name="Pass" type="Button" parent="BattleUI/HBoxContainer3"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme = ExtResource("2_egmab")
+text = "Pass"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="BattleUI"]
+layout_mode = 2
+
+[node name="Run" type="Button" parent="BattleUI/HBoxContainer4"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme = ExtResource("2_egmab")
+text = "Run"
+
+[node name="SkillsUI" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 286.0
+offset_top = -208.0
+offset_right = 464.0
+grow_vertical = 0
+theme_override_constants/separation = 6
+
+[node name="Taunt" type="Button" parent="SkillsUI"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme = ExtResource("2_egmab")
+text = "Taunt"
+
+[node name="Defend" type="Button" parent="SkillsUI"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme = ExtResource("2_egmab")
+text = "Defend"
+
+[node name="Switch" type="Button" parent="SkillsUI"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme = ExtResource("2_egmab")
+text = "Switch"
+
+[connection signal="pressed" from="BattleUI/HBoxContainer/Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="BattleUI/HBoxContainer2/Skill" to="." method="_on_skill_pressed"]
+[connection signal="pressed" from="BattleUI/HBoxContainer3/Pass" to="." method="_on_pass_pressed"]
+[connection signal="pressed" from="BattleUI/HBoxContainer4/Run" to="." method="_on_run_pressed"]
+[connection signal="pressed" from="SkillsUI/Taunt" to="." method="_on_taunt_pressed"]
+[connection signal="pressed" from="SkillsUI/Defend" to="." method="_on_defend_pressed"]
+[connection signal="pressed" from="SkillsUI/Switch" to="." method="_on_switch_pressed"]
